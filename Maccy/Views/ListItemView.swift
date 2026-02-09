@@ -38,6 +38,8 @@ struct ListItemView<Title: View, ID: Hashable>: View {
   var shortcuts: [KeyShortcut]
   var isSelected: Bool
   var selectionIndex: Int?
+  var isPinned: Bool = false
+  var onPin: (() -> Void)?
   var help: LocalizedStringKey?
   var selectionAppearance: SelectionAppearance = .none
   @ViewBuilder var title: () -> Title
@@ -91,6 +93,20 @@ struct ListItemView<Title: View, ID: Hashable>: View {
               in: Capsule()
             )
             .foregroundStyle(Color.white)
+        }
+
+        if let onPin {
+          Button(action: onPin) {
+            Image(systemName: isPinned ? "pin.fill" : "pin")
+              .font(.body)
+              .frame(width: 10, height: 10)
+              .padding(5)
+              .contentShape(Rectangle())
+          }
+          .buttonStyle(.plain)
+          .foregroundStyle(isPinned ? Color.accentColor : Color.secondary)
+          .opacity(isSelected || isPinned ? 1.0 : 0.4)
+          .help(isPinned ? "UnpinItems" : "PinItems")
         }
 
         if !shortcuts.isEmpty {

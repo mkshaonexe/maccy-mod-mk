@@ -42,6 +42,8 @@ struct HistoryItemView: View {
       shortcuts: item.shortcuts,
       isSelected: item.isSelected,
       selectionIndex: visualIndex,
+      isPinned: item.isPinned,
+      onPin: { item.togglePin() },
       selectionAppearance: selectionAppearance
     ) {
       Text(verbatim: item.title)
